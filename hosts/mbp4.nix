@@ -7,6 +7,10 @@
   system.primaryUser = "blitz";
   system.stateVersion = 6;
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.proggy-clean-tt
+  ];
+
   system.keyboard = {
     enableKeyMapping = true;
     remapCapsLockToControl = true;
