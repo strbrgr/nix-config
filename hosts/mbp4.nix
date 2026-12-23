@@ -7,6 +7,11 @@
   system.primaryUser = "blitz";
   system.stateVersion = 6;
 
+  system.keyboard = {
+    enableKeyMapping = true;
+    remapCapsLockToControl = true;
+  };
+
   homebrew = {
     enable = true;
     onActivation.cleanup = "check";
