@@ -10,6 +10,8 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs-darwin";
+    lazyvim.url = "github:pfassina/lazyvim-nix";
+    lazyvim.inputs.nixpkgs.follows = "nixpkgs-darwin";
   };
 
   nixConfig = {
@@ -26,6 +28,7 @@
       nixos-raspberrypi,
       nix-darwin,
       home-manager,
+      lazyvim,
       ...
     }@inputs:
     let
@@ -80,7 +83,10 @@
               users.users.blitz.home = "/Users/blitz";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.users.blitz = ./home/blitz.nix;
+              home-manager.users.blitz.imports = [
+                lazyvim.homeManagerModules.default
+                ./home/blitz.nix
+              ];
             }
           ];
         };
