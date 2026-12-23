@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ _ }:
 {
   home.stateVersion = "26.11";
 
