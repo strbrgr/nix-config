@@ -1,47 +1,65 @@
 # My Nix Configs
 
-## How to get the IP address on target system?
+## SSH setup
 
-`ip -4 addr`
+Add to `~/.ssh/config` on the Mac:
 
-## System Services and Logs
+```sshconfig
+Host rpi5
+  HostName rpi5.local
+  User jo
+  IdentityFile ~/.ssh/id_ed25519_strbrgr
+  IdentitiesOnly yes
+```
 
-NixOS uses **systemd** to manage services and collect system logs. The two main commands are `systemctl` for managing services and `journalctl` for inspecting logs.
+Connect with `ssh rpi5`. Use `rpi5.local` so DHCP address changes don't break connections. Both devices must be on the same local network with mDNS allowed.
 
-### systemctl — Manage Services
+If Avahi isn't running yet, temporarily use the Pi's IP as `HostName` (find it with `ip -4 addr` on the Pi), deploy, then restore `rpi5.local`.
 
-`systemctl` allows you to list, inspect, start, stop, and restart services. On NixOS, services should generally be configured declaratively in `configuration.nix`.
+## Sync and rebuild
 
-| Command | Description |
-|---|---|
-| `systemctl list-units --type=service --state=running` | List running services |
-| `systemctl list-unit-files --type=service` | List installed services |
-| `systemctl --failed` | Show failed units |
-| `systemctl status <service>` | Check service status |
-| `sudo systemctl restart <service>` | Restart a service |
+Run on the Mac; enter `jo`'s Pi password when sudo prompts:
 
-### journalctl — View Logs
+```bash
+rsync -av --exclude='.git' --exclude='result' ~/Code/nix-config/ rpi5:~/nix-config/
+ssh -t rpi5 \
+  "cd ~/nix-config && sudo nixos-rebuild switch --flake .#rpi5 --option experimental-features 'nix-command flakes'"
+```
 
-`journalctl` displays logs from services, the kernel, and other system processes. It is useful for diagnosing errors and understanding system behavior.
+## Samba shares
 
-| Command | Description |
-|---|---|
-| `journalctl -b` | Logs from the current boot |
-| `journalctl -b -1` | Logs from the previous boot |
-| `journalctl -u <service>` | Logs for a specific service |
-| `journalctl -b -p err` | Show errors |
-| `journalctl -fu <service>` | Follow service logs in real time |
-| `journalctl -n 50 --no-pager` | Show the latest 50 log entries |
+Finder → **Go → Connect to Server**:
 
-**Tip:** Add `--no-pager` to avoid opening the terminal pager.
+```text
+smb://rpi5.local/1221_B
+smb://rpi5.local/1221_WC
+```
 
-**Key distinction:** `systemctl` manages services; `journalctl` shows their logs.
+Drives mount on first access. Samba allows clients on `192.168.4.0/22`; update `hosts allow` in `hosts/rpi5.nix` if the LAN changes.
 
-## VM
+## Media streaming
 
-I am running a NixOS VM on my MacBook Pro. See `hosts/vm.nix` for details. Rebuild via `nix run nixpkgs#nixos-rebuild -- switch \
-  --flake .#vm \
-  --target-host jo@ip \
-  --build-host jo@ip \
-  --elevate sudo \
-  --ask-elevate-password`
+[Set up PIA, qBittorrent, and Jellyfin](docs/rpi5-media.md). Media lives on `1221_WC`.
+
+- Downloads: `http://rpi5.local:8080`
+- Jellyfin: `http://rpi5.local:8096` (also used by the Roku app)
+
+## Quick checks
+
+Run on the Mac:
+
+```bash
+ssh rpi5 'lsblk -f'
+ssh rpi5 'findmnt -t hfsplus'
+ssh rpi5 'journalctl -u samba-smbd -n 30 --no-pager'
+```
+
+## SD image
+
+Build on ARM Linux or with an ARM Linux remote builder:
+
+```bash
+nix build .#nixosConfigurations.rpi5-image.config.system.build.sdImage
+```
+
+Output: `result/sd-image/`. Decompress `.img.zst` before flashing if needed.

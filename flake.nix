@@ -5,6 +5,11 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs-darwin";
   };
 
   nixConfig = {
@@ -19,6 +24,8 @@
       nixpkgs,
       nixos-hardware,
       nixos-raspberrypi,
+      nix-darwin,
+      home-manager,
       ...
     }@inputs:
     let
@@ -61,6 +68,20 @@
           modules = [
             nixos-hardware.nixosModules.lenovo-thinkpad-t480
             ./hosts/t480.nix
+          ];
+        };
+      };
+      darwinConfigurations = {
+        mbp4 = nix-darwin.lib.darwinSystem {
+          modules = [
+            ./hosts/mbp4.nix
+            home-manager.darwinModules.home-manager
+            {
+              users.users.blitz.home = "/Users/blitz";
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.blitz = ./home/blitz.nix;
+            }
           ];
         };
       };
