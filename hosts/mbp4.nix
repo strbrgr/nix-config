@@ -61,7 +61,13 @@
   homebrew = {
     enable = true;
     onActivation.cleanup = "check";
-    casks = [ "rex-app" ];
+    brews = [ "nicotine-plus" ];
+    casks = [
+      "rex-app"
+      "iina"
+      "transmission"
+      "raycast"
+    ];
   };
 
   networking.computerName = "blitz";
