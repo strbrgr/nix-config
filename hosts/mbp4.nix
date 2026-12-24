@@ -6,7 +6,7 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   fonts.packages = with pkgs; [
-    nerd-fonts.proggy-clean-tt
+    nerd-fonts.googlesanscode
   ];
 
   system = {
@@ -34,7 +34,7 @@
       };
 
       dock = {
-        autohide = false;
+        autohide = true;
         show-recents = false;
         launchanim = true;
         mouse-over-hilite-stack = true;
@@ -68,6 +68,7 @@
       "transmission"
       "raycast"
       "rectangle"
+      "private-internet-access"
     ];
   };
 

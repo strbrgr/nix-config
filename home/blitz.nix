@@ -30,7 +30,7 @@
 
   targets.darwin.defaults."com.superlogical.rex" = {
     # Font
-    "Workspace.terminalFontName" = "ProggyCleanSZ Nerd Font Mono";
+    "Workspace.terminalFontName" = "Google Sans Code";
     "Workspace.terminalFontPointSize" = 18.0;
 
     # Appearance
