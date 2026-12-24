@@ -1,13 +1,17 @@
 {
-  description = "NixOS configs";
+  description = "My Nix / NixOS configs";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+
+    # system-level software and settings (macOS)
     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
+
+    # manages macOS configs
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs-darwin";
     lazyvim.url = "github:pfassina/lazyvim-nix";
@@ -40,6 +44,7 @@
             raspberry-pi-5.page-size-16k
           ];
         };
+      primaryUser = "blitz";
     in
     {
       nixosConfigurations = {
@@ -80,15 +85,21 @@
             ./hosts/mbp4.nix
             home-manager.darwinModules.home-manager
             {
-              users.users.blitz.home = "/Users/blitz";
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.users.blitz.imports = [
-                lazyvim.homeManagerModules.default
-                ./home/blitz.nix
-              ];
+              users.users.${primaryUser}.home = "/Users/${primaryUser}";
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = { inherit inputs primaryUser; };
+                users.${primaryUser} = {
+                  imports = [
+                    lazyvim.homeManagerModules.default
+                    ./home/default.nix
+                  ];
+                };
+              };
             }
           ];
+          specialArgs = { inherit inputs primaryUser; };
         };
       };
     };
