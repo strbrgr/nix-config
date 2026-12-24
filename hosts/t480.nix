@@ -12,7 +12,7 @@
 {
   imports = [
     ./hardware/t480.nix
-    ../common.nix
+    ../nixos-common.nix
   ];
 
   # Bootloader.
