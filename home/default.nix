@@ -1,18 +1,13 @@
-{ ... }:
+{ primaryUser, ... }:
 {
-  home.stateVersion = "26.11";
+  imports = [
+    ./shell.nix
+    ./git.nix
+  ];
 
-  programs.git = {
-    enable = true;
-    settings = {
-      user.name = "Jochen Stierberger";
-      user.email = "jocsti@web.de";
-      init.defaultBranch = "main";
-      pull.rebase = true;
-      push.autoSetupRemote = true;
-      alias.st = "status";
-    };
-    ignores = [ ".DS_Store" ];
+  home = {
+    username = primaryUser;
+    stateVersion = "26.11";
   };
 
   programs.lazyvim = {
@@ -26,6 +21,15 @@
       installDependencies = true;
       installRuntimeDependencies = true;
     };
+    plugins.colorscheme = ''
+      return {
+        { "ellisonleao/gruvbox.nvim" },
+        {
+          "LazyVim/LazyVim",
+          opts = { colorscheme = "gruvbox" },
+        },
+      }
+    '';
   };
 
   targets.darwin.defaults."com.superlogical.rex" = {
