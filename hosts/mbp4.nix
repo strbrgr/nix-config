@@ -40,6 +40,14 @@
         mouse-over-hilite-stack = true;
         orientation = "bottom";
         tilesize = 48;
+        persistent-apps = [
+          "/System/Applications/Mail.app"
+          "/Applications/Safari.app"
+          "/Applications/Rex.app"
+        ];
+        persistent-others = [
+          "/Users/blitz/Downloads"
+        ];
       };
 
       finder = {
