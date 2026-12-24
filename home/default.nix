@@ -45,6 +45,7 @@
     "Workspace.tabIconTintMode" = "off";
     "Workspace.cursorShadersEnabled" = true;
     "Workspace.cursorShader" = "rainbow";
+    hideMenubarIcon = true;
 
     # Behaviour
     "Workspace.activityGrouping" = "priority";
