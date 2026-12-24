@@ -67,6 +67,7 @@
       "iina"
       "transmission"
       "raycast"
+      "rectangle"
     ];
   };
 
