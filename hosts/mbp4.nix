@@ -99,10 +99,6 @@
         "com.knollsoft.Rectangle" = {
           hideMenubarIcon = true;
         };
-
-        "com.superlogical.rex" = {
-          hideMenubarIcon = true;
-        };
       };
 
       universalaccess.reduceMotion = true;
