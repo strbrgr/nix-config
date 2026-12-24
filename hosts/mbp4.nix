@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, primaryUser, ... }:
 {
   # Determinate manages Nix itself
   nix.enable = false;
@@ -9,9 +9,13 @@
     nerd-fonts.googlesanscode
   ];
 
+  # touch ID for sudo
+  security.pam.services.sudo_local.touchIdAuth = true;
+
   system = {
-    primaryUser = "blitz";
+    inherit primaryUser;
     stateVersion = 6;
+    startup.chime = false;
 
     defaults = {
       LaunchServices = {
@@ -21,16 +25,21 @@
       NSGlobalDomain = {
         AppleShowAllExtensions = true;
         ApplePressAndHoldEnabled = false;
+        NSAutomaticSpellingCorrectionEnabled = false;
+        NSAutomaticCapitalizationEnabled = false;
+        NSAutomaticPeriodSubstitutionEnabled = false;
+        NSAutomaticWindowAnimationsEnabled = false;
 
         # 120, 90, 60, 30, 12, 6, 2
         KeyRepeat = 2;
 
         # 120, 94, 68, 35, 25, 15
-        InitialKeyRepeat = 15;
+        InitialKeyRepeat = 25;
 
         "com.apple.mouse.tapBehavior" = 1;
         "com.apple.sound.beep.volume" = 0.0;
         "com.apple.sound.beep.feedback" = 0;
+        "com.apple.trackpad.scaling" = 3.0;
       };
 
       dock = {
@@ -46,17 +55,27 @@
           "/Applications/Rex.app"
         ];
         persistent-others = [
-          "/Users/blitz/Downloads"
+          "/Users/${primaryUser}/Downloads"
         ];
       };
 
       finder = {
-        _FXShowPosixPathInTitle = false;
+        AppleShowAllFiles = true; # hidden files
+        AppleShowAllExtensions = true; # file extensions
+        _FXShowPosixPathInTitle = true; # title bar full path
+        ShowPathbar = true; # breadcrumb nav at bottom
+        ShowStatusBar = true; # file count & disk space
       };
 
       trackpad = {
         Clicking = true;
         TrackpadThreeFingerDrag = true;
+      };
+
+      CustomUserPreferences = {
+        "com.knollsoft.Rectangle" = {
+          hideMenubarIcon = true;
+        };
       };
     };
 
@@ -78,9 +97,13 @@
       "rectangle"
       "private-internet-access"
     ];
+    masApps = {
+      "wBlock" = 6746388723;
+      "Vimari" = 1480933944;
+    };
   };
 
-  networking.computerName = "blitz";
+  networking.computerName = primaryUser;
   networking.hostName = "mbp4";
 
   environment.systemPackages = with pkgs; [
