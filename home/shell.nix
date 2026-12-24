@@ -9,7 +9,8 @@ _: {
       la = "ls -la";
       ".." = "cd ..";
       n = "nvim";
-      "nix-switch" = "sudo darwin-rebuild switch --flake ~/.config/nix";
+      c = "clear";
+      nsmbp = "sudo darwin-rebuild switch --flake ~/Code/nix-config/#mbp4";
     };
   };
 
@@ -17,6 +18,7 @@ _: {
     enable = true;
     settings = {
       add_newline = false;
+      line_break.disabled = true;
       character = {
         success_symbol = "[λ](bold green)";
         error_symbol = "[λ](bold red)";
