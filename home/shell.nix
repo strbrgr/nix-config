@@ -10,6 +10,8 @@ _: {
       ".." = "cd ..";
       n = "nvim";
       "nix-switch" = "sudo darwin-rebuild switch --flake ~/.config/nix";
+      gc- = "git checkout -";
+      gcb = "git checkout -b";
     };
   };
 
