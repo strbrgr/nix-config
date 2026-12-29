@@ -102,7 +102,7 @@
 
   homebrew = {
     enable = true;
-    onActivation.cleanup = "check";
+    onActivation.cleanup = "zap";
     brews = [ "nicotine-plus" ];
     casks = [
       "rex-app"
