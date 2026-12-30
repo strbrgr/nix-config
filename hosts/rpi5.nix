@@ -38,7 +38,7 @@ in
 {
   imports = [
     ./hardware/rpi5.nix
-    ../common.nix
+    ../nixos-common.nix
   ];
 
   networking.hostName = "rpi5";

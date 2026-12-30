@@ -34,7 +34,7 @@
 
   targets.darwin.defaults."com.superlogical.rex" = {
     # Font
-    "Workspace.terminalFontName" = "Google Sans Code";
+    "Workspace.terminalFontName" = "GoogleSansCode NFM";
     "Workspace.terminalFontPointSize" = 18.0;
 
     # Appearance
@@ -45,6 +45,7 @@
     "Workspace.tabIconTintMode" = "off";
     "Workspace.cursorShadersEnabled" = true;
     "Workspace.cursorShader" = "rainbow";
+    hideMenubarIcon = true;
 
     # Behaviour
     "Workspace.activityGrouping" = "priority";

@@ -3,7 +3,7 @@
 {
   imports = [
     ./hardware/vm.nix
-    ../common.nix
+    ../nixos-common.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
