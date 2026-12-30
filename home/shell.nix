@@ -11,6 +11,8 @@ _: {
       n = "nvim";
       c = "clear";
       nsmbp = "sudo darwin-rebuild switch --flake ~/Code/nix-config/#mbp4";
+      gc- = "git checkout -";
+      gcb = "git checkout -b";
     };
   };
 
