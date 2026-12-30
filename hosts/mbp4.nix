@@ -91,6 +91,10 @@
             };
           };
         };
+
+        "com.apple.Safari" = {
+          AlwaysRestoreSessionAtLaunch = true;
+        };
       };
     };
 
