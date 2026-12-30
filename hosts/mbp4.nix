@@ -99,6 +99,25 @@
         "com.knollsoft.Rectangle" = {
           hideMenubarIcon = true;
         };
+
+        "com.apple.symbolichotkeys" = {
+          AppleSymbolicHotKeys = {
+            "164" = {
+              enabled = true;
+              value = {
+                parameters = [
+                  1048592
+                  (-1048593) # overflow
+                ];
+                type = "modifier";
+              };
+            };
+          };
+        };
+
+        "com.apple.Safari" = {
+          AlwaysRestoreSessionAtLaunch = true;
+        };
       };
 
       universalaccess.reduceMotion = true;
@@ -113,7 +132,7 @@
 
   homebrew = {
     enable = true;
-    onActivation.cleanup = "check";
+    onActivation.cleanup = "zap";
     brews = [ "nicotine-plus" ];
     casks = [
       "rex-app"
